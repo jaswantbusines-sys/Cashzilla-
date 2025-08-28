@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CashZilla — Professional Single File</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:linear-gradient(135deg,#0b1020 0%, #0f1f3a 60%, #081226 100%);--card1:linear-gradient(135deg,#7c3aed,#4f46e5);--card2:linear-gradient(135deg,#06b6d4,#06b6a4);--accent:#ffd166;--glass:rgba(255,255,255,0.04);--muted:rgba(255,255,255,0.7)}
+*{box-sizing:border-box;font-family:Inter,system-ui,Arial}
+body{margin:0;min-height:100vh;background:var(--bg);color:#fff}
+.container{max-width:1080px;margin:28px auto;padding:22px}
+.header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{background:var(--card1);padding:12px 16px;border-radius:12px;font-weight:900;color:#fff;box-shadow:0 8px 30px rgba(79,70,229,0.12)}
+.title{font-weight:800;font-size:18px}
+.nav{display:flex;gap:8px}
+.tab{background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:10px;cursor:pointer;transition:all .18s}
+.tab:hover{transform:translateY(-3px)}
+.tab.active{background:linear-gradient(90deg,#06b6d4,#7c3aed);color:#021;box-shadow:0 8px 30px rgba(6,182,212,0.08)}
+.grid{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+.card{background:var(--glass);padding:16px;border-radius:14px;box-shadow:0 6px 28px rgba(2,6,23,0.6)}
+.stat{display:flex;gap:12px;align-items:center}
+.stat .num{font-weight:900;font-size:22px}
+.small{font-size:13px;color:var(--muted)}
+.btn{padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,#06b6d4,#4f46e5);color:#012;cursor:pointer;border:none;font-weight:800;transition:transform .12s}
+.btn:hover{transform:translateY(-3px)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+.section{margin-bottom:12px}
+.input{width:100%;padding:10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);color:#fff}
+.list{display:flex;flex-direction:column;gap:12px}
+.video{display:flex;gap:12px;align-items:center;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+.thumb{width:140px;height:84px;border-radius:8px;overflow:hidden}
+.progress{height:12px;background:rgba(255,255,255,0.06);border-radius:999px;overflow:hidden}
+.progress > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),#ff7a18)}
+.notice{font-size:13px;color:var(--muted)}
+.footer{margin-top:16px;color:rgba(255,255,255,0.55);font-size:13px}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(3,6,23,0.6);z-index:40}
+.modal.open{display:flex}
+.modal-card{width:min(980px,95%);background:#000;border-radius:12px;padding:14px}
+.close{background:#111;padding:6px 10px;border-radius:8px;color:#fff;border:none}
+.level-pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:800}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="brand">
+      <div class="logo">CashZilla</div>
+      <div>
+        <div class="title">CashZilla — Professional Dashboard</div>
+        <div class="small">Earnings • Refer • Watch • Levels • Withdraw</div>
+      </div>
+    </div>
+    <div class="nav" id="nav">
+      <div class="tab active" data-tab="home">Home</div>
+      <div class="tab" data-tab="refer">Refer</div>
+      <div class="tab" data-tab="watch">Watch</div>
+      <div class="tab" data-tab="withdraw">Withdraw</div>
+      <div class="tab" data-tab="admin">Admin</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <!-- Home -->
+      <div class="card section" id="home" style="display:block">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="stat"><div class="num" id="totalE">₹0</div><div style="margin-left:10px" class="small">Total Earnings</div></div>
+            <div class="small">Today: <span id="todayE">₹0</span> • Level: <span id="levelLabel">1</span></div>
+          </div>
+          <div style="text-align:right">
+            <div class="small">Referral Code</div>
+            <div class="level-pill" id="myCode">—</div>
+          </div>
+        </div>
+
+        <hr style="border:none;height:1px;background:rgba(255,255,255,0.04);margin:12px 0">
+
+        <div class="list">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <strong>Quick Actions</strong>
+                <div class="small">Daily login, share, refer, watch videos</div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center">
+                <button class="btn" id="dailyBtn">Daily Login: ₹20</button>
+                <button class="btn" id="shareBtn">Share on WhatsApp (₹480)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <strong>Recent Activity</strong>
+            <div id="activity" class="small" style="margin-top:8px">No activity yet.</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Refer -->
+      <div class="card section" id="refer" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <h3>Refer & Earn</h3>
+            <div class="small">₹250 per referral — share your referral link so new users can sign up.</div>
+          </div>
+          <div style="width:360px">
+            <input id="refInput" class="input" placeholder="Enter referral code to use (if you have)" />
+            <div style="height:10px"></div>
+            <button class="btn" id="applyRef">Apply Code</button>
+          </div>
+        </div>
+
+        <hr style="border:none;height:1px;background:rgba(255,255,255,0.04);margin:12px 0">
+        <div>
+          <strong>Your Referral Link</strong>
+          <div class="small" style="margin-top:6px">Share this link — when a new user registers using your code, you'll receive ₹250.</div>
+          <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+            <input id="refLink" class="input" readonly />
+            <button class="btn ghost" id="copyRef">Copy</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Watch -->
+      <div class="card section" id="watch" style="display:none">
+        <h3>Watch & Earn</h3>
+        <div class="small">Har video 6 minute — ek baar claim per video. Agar aap tab switch karoge ya modal close karoge toh reward nahi milega.</div>
+        <div class="list" id="videosList" style="margin-top:12px"></div>
+      </div>
+
+      <!-- Withdraw -->
+      <div class="card section" id="withdraw" style="display:none">
+        <h3>Withdraw</h3>
+        <div class="small">Minimum Withdrawal: <b>₹5000</b></div>
+        <div style="margin-top:8px">
+          <div class="small">Available Balance: <strong id="availBal">₹0</strong></div>
+          <div style="height:8px"></div>
+
+          <label class="small">Enter your UPI ID (will be saved for future withdrawals)</label>
+          <input id="userUpi" class="input" placeholder="example@bank" />
+
+          <div style="height:8px"></div>
+          <input id="withdrawAmt" class="input" placeholder="Enter amount to withdraw" />
+          <div style="height:8px"></div>
+          <button class="btn" id="withdrawBtn">Request Withdraw</button>
+        </div>
+      </div>
+
+      <!-- Admin -->
+      <div class="card section" id="admin" style="display:none">
+        <h3>Admin (Frontend Only)</h3>
+        <div class="small">Local stats and simulated actions.</div>
+        <div style="margin-top:8px" class="admin-rows">
+          <div>Referral codes generated: <span id="adminCodes">0</span></div>
+          <div>Total simulated signups: <span id="adminSignups">0</span></div>
+          <div>Last action: <span id="adminLast">—</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right sidebar -->
+    <div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="small">Wallet Balance</div>
+            <div class="num" id="wallet">₹0</div>
+          </div>
+          <div>
+            <div class="small">Withdraw Status</div>
+            <div id="withdrawStatus" class="small">Locked</div>
+          </div>
+        </div>
+        <hr style="border:none;height:1px;background:rgba(255,255,255,0.04);margin:12px 0">
+        <div>
+          <strong>Level Progress</strong>
+          <div class="small">Reach Level 4 to unlock withdrawals</div>
+          <div style="height:8px"></div>
+          <div class="progress"><i id="levelBar"></i></div>
+          <div style="height:8px"></div>
+          <div class="small">Requirements: watch 10 videos, refer 2 people, 5 signups (scales by level)</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer">Built for CashZilla • Made with ❤️</div>
+</div>
+
+<!-- Modal for YouTube -->
+<div class="modal" id="modal"><div class="modal-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div id="modalTitle">YouTube Player</div><button class="close" id="closeModal">Close</button></div>
+<div style="aspect-ratio:16/9">
+<iframe id="ytFrame" src="" frameborder="0" allowfullscreen style="width:100%;height:100%;border-radius:8px"></iframe>
+</div>
+<div style="height:8px"></div>
+<button class="btn" id="claimBtn">Claim Reward</button>
+</div></div>
+
+<script>
+let earnings=0,today=0,level=1,refCode=Math.floor(Math.random()*90000+10000),codes=0,signups=0;
+let watchedVideos=0,referred=0,signupCount=0;
+let upiId="";
+function upd(){document.getElementById("totalE").innerText="₹"+earnings;document.getElementById("todayE").innerText="₹"+today;document.getElementById("wallet").innerText="₹"+earnings;document.getElementById("availBal").innerText="₹"+earnings;document.getElementById("myCode").innerText=refCode;document.getElementById("refLink").value=window.location.origin+"?ref="+refCode;document.getElementById("levelLabel").innerText=level;document.getElementById("adminCodes").innerText=codes;document.getElementById("adminSignups").innerText=signups;let req=level==1?[10,2,5]:level==2?[15,3,8]:level==3?[20,4,10]:[20,4,10];let done=(watchedVideos/req[0]+referred/req[1]+signupCount/req[2])/3*100;document.getElementById("levelBar").style.width=Math.min(100,done)+"%";if(level>=4)document.getElementById("withdrawStatus").innerText="Unlocked"; else document.getElementById("withdrawStatus").innerText="Locked";}
+upd();
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));t.classList.add("active");let id=t.dataset.tab;document.querySelectorAll(".section").forEach(s=>s.style.display="none");document.getElementById(id).style.display="block";});
+document.getElementById("dailyBtn").onclick=()=>{earnings+=20;today+=20;document.getElementById("activity").innerText="Daily login claimed: ₹20";upd();};
+document.getElementById("shareBtn").onclick=()=>{let link=window.location.origin+"?ref="+refCode;let msg="Join CashZilla and earn money! "+link;window.open("https://api.whatsapp.com/send?text="+encodeURIComponent(msg));earnings+=480;today+=480;document.getElementById("activity").innerText="Shared on WhatsApp: ₹480";upd();};
+document.getElementById("copyRef").onclick=()=>{navigator.clipboard.writeText(document.getElementById("refLink").value);alert("Copied!");};
+document.getElementById("applyRef").onclick=()=>{let code=document.getElementById("refInput").value.trim();if(code && code!=refCode){earnings+=250;today+=250;referred++;codes++;signups++;document.getElementById("activity").innerText="Referral applied: ₹250";upd();}else alert("Invalid or own code");};
+document.getElementById("withdrawBtn").onclick=()=>{let amt=parseInt(document.getElementById("withdrawAmt").value);let upi=document.getElementById("userUpi").value.trim();if(!upi)return alert("Enter UPI ID");upiId=upi;if(level<4)return alert("Reach level 4 first");if(amt<5000)return alert("Min 5000");if(amt>earnings)return alert("Not enough balance");earnings-=amt;document.getElementById("activity").innerText="Withdraw requested to "+upiId+": ₹"+amt;upd();};
+let vids=["https://www.youtube.com/embed/f2SCN87882g","https://www.youtube.com/embed/cdtHYN8uulc"];let list=document.getElementById("videosList");vids.forEach((v,i)=>{let d=document.createElement("div");d.className="video";d.innerHTML='<div class="thumb"><iframe src="'+v+'" frameborder="0" allowfullscreen style="width:100%;height:100%"></iframe></div><div style="flex:1"><div><b>Video '+(i+1)+'</b></div><div class="small">Reward: ₹100</div><button class="btn ghost" onclick="openVid(\''+v+'\')">Watch</button></div>';list.appendChild(d);});
+let curVid=null;function openVid(url){curVid=url;document.getElementById("ytFrame").src=url;document.getElementById("modal").classList.add("open");document.getElementById("claimBtn").disabled=false;}
+document.getElementById("closeModal").onclick=()=>{document.getElementById("modal").classList.remove("open");document.getElementById("ytFrame").src="";};
+document.getElementById("claimBtn").onclick=()=>{if(curVid){earnings+=100;today+=100;watchedVideos++;document.getElementById("activity").innerText="Watched a video: ₹100";upd();document.getElementById("modal").classList.remove("open");document.getElementById("ytFrame").src="";curVid=null;}};
+</script>
+</body>
+</html>
